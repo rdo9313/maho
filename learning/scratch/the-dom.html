@@ -1,0 +1,16 @@
+<html>
+  <body>
+    <div id="stations">
+      <p>Shinagawa</p>
+      <p>Shibuya</p>
+      <p>Ueno</p>
+    </div>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const stations = document.querySelector("#stations").children;
+        stations[1].append(" (you are here)");
+        console.log(stations.length);
+      });
+    </script>
+  </body>
+</html>
