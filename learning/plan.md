@@ -28,9 +28,9 @@ Your own React app runs in the browser with all five screens (Lesson room, Homew
   You install the React project's packages, start the dev server from your terminal, and see your own Tabi Room page title load at a local address in the browser.
 - [x] Build the Lesson room page as a component
   A Lesson room component you wrote renders its heading and a button that responds when clicked, and you can point to the page elements it creates in the browser.
-- [ ] Add the other four pages with labelled placeholders ← you are here
+- [x] Add the other four pages with labelled placeholders
   Homework, Corrections, Drills and Next agenda each exist as a component that receives its list of parts and shows a clearly labelled placeholder box for each one, inside proper headings and sections.
-- [ ] Give every screen its own address
+- [ ] Give every screen its own address ← you are here
   Typing /homework, /corrections, /drills or /agenda into the address bar shows the matching page, and an unknown address shows a friendly not-found message instead of a blank screen.
 - [ ] Link the screens with a navigation bar
   A persistent navigation bar on every screen moves between all five pages without a reload, marks the current one with aria-current in Ink on Ginza orange soft, and the whole app uses the prototype's colours, fonts and spacing.

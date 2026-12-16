@@ -109,3 +109,12 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+/* Placeholder boxes: a dashed outline so each unbuilt part is easy to spot.
+   Replaced when we style the shell ("Link the screens with a navigation bar"). */
+.placeholder {
+  border: 2px dashed #7a7f88;
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin: 8px 0;
+}
