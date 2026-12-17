@@ -13,7 +13,8 @@ Why each file in this project exists. `known` = you can explain it; `parked` = n
 - `web/package.json` — known. The app's name, its scripts (`dev` starts Vite), and the packages it needs (`dependencies`) or only uses while building (`devDependencies`).
 - `web/index.html` — known. The one page the browser loads: an empty `#root` div that React fills, and a module script at the end of the body that loads `src/main.jsx`.
 - `web/src/main.jsx` — known. Finds `#root` and tells React to draw the app inside it.
-- `web/src/App.jsx` — known. The `App` component React draws first; for now it shows all five pages one under another, until "Give every screen its own address" gives each page its own address.
+- `web/src/App.jsx` — known. The `App` component React draws first. It keeps the current address in state (`path`), `goTo` changes the address bar and that state without a reload, and `pageFor` picks the one page that matches. The Back button doesn't switch pages yet; that comes with the navigation bar.
+- `web/src/NotFound.jsx` — known. The friendly page for an address Tabi Room doesn't have, with a button back to the Lesson room.
 - `web/src/LessonRoom.jsx` — known. The Lesson room screen, the main page of Tabi Room: its heading and the Log a mistake button.
 - `web/src/Placeholder.jsx` — known. One labelled box standing in for one part of a screen, until a later lesson builds the real part. Gets its text through the `label` prop.
 - `web/src/Screen.jsx` — known. The frame every page shares: `main` with the page title (`h1`) and summary, and an "On this screen" `section` with one `Placeholder` per item in its `parts` prop.
