@@ -42,9 +42,9 @@ Your FastAPI server answers with a real past lesson stored in Supabase, you can 
   In the Python REPL you write a small function that formats one of her real mistake entries, and a project environment with FastAPI installed runs without touching your system Python.
 - [x] Start FastAPI and decide why the app needs a server
   Your FastAPI server returns a lesson as JSON at its own endpoint, and you write a short note on why a full-stack app fits: shared data you both see during the lesson, and a server that will hold the model and email keys a browser page cannot.
-- [ ] Store real lessons and notes in Supabase ← you are here
+- [x] Store real lessons and notes in Supabase
   Supabase holds tables for lessons, notes and mistakes linked to each other, seeded with one real past lesson copied from her Google Doc, and you can find that row in the table editor.
-- [ ] Serve the real lesson from Supabase
+- [ ] Serve the real lesson from Supabase ← you are here
   Visiting your FastAPI endpoint returns her actual notes and mistakes from that seeded lesson, read through the Supabase client in its own module with the key loaded from an environment variable.
 - [ ] Sign in as tutor or student
   On the Homework screen the Signed in panel shows who you are, the Student or tutor role switch shows your role from Supabase Auth, and the Signed-in account note names the account; your FastAPI server rejects requests without a valid sign-in token.
