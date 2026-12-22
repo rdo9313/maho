@@ -1,0 +1,2 @@
+# Secrets: never saved in Git
+.env

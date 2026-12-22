@@ -1,8 +1,12 @@
 """Tabi Room's server: answers requests from the React app with lesson data."""
 from fastapi import FastAPI
+from server.database import db
 
 app = FastAPI()
 
-@app.get("/lessons/1")
+@app.get("/lessons/latest")
 def get_lesson():
-    return {"date": "2025-01-02", "topic": "ramen", "notes": [{"main": "Konichiwa", "correction": "Konnichiwa", "reason": "spelling"}, {"main": "Sayonnara", "correction": "Sayonara", "reason": "spelling"}]}
+    recent_lesson = db.table("lessons").select("*").order("started_at", desc=True).limit(1).execute()
+    notes = db.table("notes").select("*").eq("lesson_id", recent_lesson.data[0]["id"]).execute()
+    mistakes = db.table("mistakes").select("*").eq("lesson_id", recent_lesson.data[0]["id"]).execute()
+    return {"title": recent_lesson.data[0]["title"], "situation": recent_lesson.data[0]["situation"], "started_at": recent_lesson.data[0]["started_at"], "notes": notes.data, "mistakes": mistakes.data}
