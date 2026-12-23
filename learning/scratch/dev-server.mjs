@@ -7,6 +7,6 @@ const server = http.createServer((req, resp) => {
 server.listen(4000, async () => {
   const response = await fetch("http://localhost:4000");
   const body = await response.text();
-  console.log(body);
+  console.log(body);  
   server.close();
 });

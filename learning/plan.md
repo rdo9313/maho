@@ -22,6 +22,7 @@ A web app you and your tutor keep open during lessons. She types her notes and t
 - Build every screen to `DESIGN.md` at the project root: the colours, fonts, spacing and screens of your Altitude prototype, the visual target. The app shell section sets up every screen as its own page, with the navigation, the look and a clearly labelled placeholder for each part; later tasks fill the placeholders. Each task that builds or changes a screen brings the file and writes it if it is missing or out of date.
 
 ## 00 · Click through every screen of Tabi Room
+
 Your own React app runs in the browser with all five screens (Lesson room, Homework, Corrections, Drills, Next agenda), a shared navigation bar that marks the current page, the prototype's colours and fonts, and a labelled placeholder for every part.
 
 - [x] Create the React app and open it
@@ -36,6 +37,7 @@ Your own React app runs in the browser with all five screens (Lesson room, Homew
   A persistent navigation bar on every screen moves between all five pages without a reload, marks the current one with aria-current in Ink on Ginza orange soft, and the whole app uses the prototype's colours, fonts and spacing.
 
 ## 01 · A server, a database and sign-in that know who is who
+
 Your FastAPI server answers with a real past lesson stored in Supabase, you can explain why this is a full-stack app, and you and your tutor sign in as student or tutor.
 
 - [x] Try Python and set up the server's environment
@@ -46,13 +48,14 @@ Your FastAPI server answers with a real past lesson stored in Supabase, you can 
   Supabase holds tables for lessons, notes and mistakes linked to each other, seeded with one real past lesson copied from her Google Doc, and you can find that row in the table editor.
 - [x] Serve the real lesson from Supabase
   Visiting your FastAPI endpoint returns her actual notes and mistakes from that seeded lesson, read through the Supabase client in its own module with the key loaded from an environment variable.
-- [ ] Sign in as tutor or student ← you are here
+- [x] Sign in as tutor or student
   On the Homework screen the Signed in panel shows who you are, the Student or tutor role switch shows your role from Supabase Auth, and the Signed-in account note names the account; your FastAPI server rejects requests without a valid sign-in token.
 
 ## 02 · Her real notes appear in the Lesson room, for the right people
+
 Your work is saved in Git, and the Lesson room shows the real lesson header, her notes and her logged mistakes from Supabase, with loading and error states, visible only to her and you.
 
-- [ ] Save your working app in Git
+- [ ] Save your working app in Git ← you are here
   Your project has its first commits, and before committing an agent-made change you read its diff and stage only the files you meant to change.
 - [ ] Fetch the latest lesson and hit the browser's wall
   Your React app requests the latest lesson from FastAPI, devtools shows the request blocked by the browser, and you can explain why a page on one port cannot freely read another.
@@ -64,6 +67,7 @@ Your work is saved in Git, and the Lesson room shows the real lesson header, her
   Signed in as a second test student you see no lessons, and as yourself or the tutor you see this one, enforced by Supabase row-level policies rather than by hiding it in React.
 
 ## 03 · She writes notes and logs mistakes live
+
 During a lesson your tutor types notes and logs mistakes straight into the Lesson room, each saved to Supabase with a time and a repeat count, with no Google Doc copying.
 
 - [ ] Build the Add to her notes form
@@ -78,6 +82,7 @@ During a lesson your tutor types notes and logs mistakes straight into the Lesso
   The Log a mistake button saves what you said, her correction and why, switches to Logged, and each Mistake row shows the lesson time in your time zone and how many lessons that mistake has come back in.
 
 ## 04 · She assigns homework and you submit against it
+
 Your tutor sets homework with instructions, a due date and an optional worksheet, and you submit your dialogue and worksheet photo against that exact assignment and see your past submissions.
 
 - [ ] Let her set homework with instructions and a due date
@@ -90,6 +95,7 @@ Your tutor sets homework with instructions, a due date and an optional worksheet
   The Past submissions list with count shows every submission newest first in a stable order, each with its Submission status pill, and you merge the homework branch after reading its diff.
 
 ## 05 · The model marks corrections and she has the final word
+
 A language model marks corrections on your submitted homework, you judge its marks against her real corrections, and she keeps or edits each mark before it stands. No scores anywhere.
 
 - [ ] Choose a model provider and call it from the server
@@ -104,6 +110,7 @@ A language model marks corrections on your submitted homework, you judge its mar
   Each Submission row on Homework opens its corrections, the Homework title and submitted date heads the Corrections screen, and the Other marked homework list moves between past submissions.
 
 ## 06 · Drills from her logged mistakes, and one email when all is done
+
 The model writes a drill set from mistakes across all your lessons and her reviewed marks, marks your drill answers for her review, and she receives exactly one email once your homework and the whole drill set are done.
 
 - [ ] Generate a drill set from your whole lesson history
@@ -118,6 +125,7 @@ The model writes a drill set from mistakes across all your lessons and her revie
   Tests with a fake email sender show one send when both are done, none when only one is, and none on a repeat, and a regression test pins the double-send bug you found.
 
 ## 07 · The next-lesson agenda around a new travel situation
+
 The model drafts the next lesson's agenda from her notes and corrections across all lessons, around a tourist situation you have never covered, and she can edit the draft.
 
 - [ ] Draft the agenda from your whole lesson history
@@ -130,6 +138,7 @@ The model drafts the next lesson's agenda from her notes and corrections across 
   A second model call grades sample agendas against your rules (new situation, built on logged mistakes), you compare its verdicts with your own on five real drafts, and she can edit the draft before it becomes the agenda.
 
 ## 08 · Live for your real lessons
+
 Tabi Room runs at a live URL, its critical path is tested end to end, and you and your tutor use it for a real lesson, then you write up the decisions you can defend in an interview.
 
 - [ ] Push to GitHub and open a pull request

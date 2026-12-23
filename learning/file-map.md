@@ -19,7 +19,11 @@ Why each file in this project exists. `known` = you can explain it; `parked` = n
 - `web/src/LessonRoom.jsx` — known. The Lesson room screen, the main page of Tabi Room: its parts list from `DESIGN.md`, drawn with `Screen`, with the Log a mistake button passed in as `children`.
 - `web/src/Placeholder.jsx` — known. One labelled box standing in for one part of a screen, until a later lesson builds the real part. Gets its text through the `label` prop.
 - `web/src/Screen.jsx` — known. The frame every page shares: `main` with the page title (`h1`) and summary, anything passed between its tags (`children`), and an "On this screen" `section` with one `Placeholder` per item in its `parts` prop.
-- `web/src/Homework.jsx`, `Corrections.jsx`, `Drills.jsx`, `NextAgenda.jsx` — known. One file per page: each keeps its list of parts from `DESIGN.md` in an array and hands it to `Screen` with its title and summary.
+- `web/src/Homework.jsx`, `Corrections.jsx`, `Drills.jsx`, `NextAgenda.jsx` — known. One file per page: each keeps its list of parts from `DESIGN.md` in an array and hands it to `Screen` with its title and summary. Homework also shows the real `SignedInPanel`.
+- `web/src/auth.js` — known. The sign-in functions you wrote: `signIn` (gives back `null` or an error message), `roleOf` (reads the role from `app_metadata`), and `signOut`.
+- `web/src/supabase.js` — known. The browser's one connection to Supabase, made with the publishable key and shared as `supabase`; the browser twin of `database.py`.
+- `web/src/SignedInPanel.jsx` — parked. The panel on Homework: the sign-in form when nobody is signed in, otherwise your role and account. Its `useEffect` is due in "Show the real lesson title and time" (section 2), and its form in "Build the Add to her notes form" (section 3).
+- `web/.env.local` — known. The browser's Supabase address and publishable key. Safe for visitors to see, unlike the secret key, which never goes here. Git ignores it, so a new computer needs its own copy.
 - `web/vite.config.js` — known. Settings for the Vite dev server; turns on React support.
 - `web/public/` — known. Files served as-is (the tab icon).
 - `web/eslint.config.js` — parked. Settings for ESLint, a tool that checks code for mistakes; comes up when we start using it.
@@ -35,7 +39,10 @@ Why each file in this project exists. `known` = you can explain it; `parked` = n
 - `server/.python-version` — known. Pins the project to Python 3.13, which uv supplies itself, separate from your Mac's own `python3` (3.14).
 - `server/uv.lock` — known. The exact version of every installed package, FastAPI's own dependencies included, so another computer gets the identical set. Machine-written; never edit by hand.
 - `server/.venv/` — known. Machine-made by `uv add`: the server's private Python and its installed packages, the `node_modules/` of the Python side. Never edit; delete it and `uv sync` rebuilds it from `pyproject.toml` and `uv.lock`. Its own `.gitignore` keeps it out of Git.
-- `server/src/server/main.py` — known. The FastAPI server you wrote: the `app` object, and a `GET /lessons/latest` endpoint that asks Supabase for the most recently started lesson, then for the notes and mistakes with that lesson's id, and returns them together as JSON. Started with `uv run fastapi dev src/server/main.py` from `server/`, on port 8000.
+- `server/src/server/main.py` — known. The FastAPI server you wrote: the `app` object, and a `GET /lessons/latest` endpoint that asks Supabase for the most recently started lesson, then for the notes and mistakes with that lesson's id, and returns them together as JSON. `Depends(current_user)` makes it answer only signed-in people. Started with `uv run fastapi dev src/server/main.py` from `server/`, on port 8000.
+- `server/src/server/auth.py` — known. Works out who sent a request: `user_for_token` asks Supabase whose token it is, and `current_user` reads the `Authorization` header and refuses with 401 if there's no valid token. The `try`/`except` frame is parked: due in "Show the real lesson title and time" (section 2).
+- `server/src/server/create_account.py` — known. Creates one account in Supabase Auth with its role in `app_metadata`. Run once per person; the prompts at the bottom were written for you.
+- `server/src/server/check_sign_in.py` — known. Signs in for real and asks the running server for the latest lesson with the token in the header, to prove the lock opens.
 - `server/src/server/database.py` — known. The module you wrote with one job: load `.env`, create the Supabase client once when it's first imported, and share it as `db`.
 - `server/.env` — known. Your Supabase address and secret key, kept out of the code. Only on this computer; never commit it or paste it anywhere.
 - `server/.gitignore` — parked. Tells Git to skip `.env` so the key never enters the project's history; how Git ignores files is due in "Save your working app in Git" (section 2).

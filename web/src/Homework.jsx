@@ -1,9 +1,10 @@
 // The Homework page: see her assignment and submit your work against it.
-// For now it shows a labelled placeholder for each part listed in DESIGN.md.
+// The signed-in panel is real; every other part in DESIGN.md is still a labelled placeholder.
 
 import Screen from "./Screen.jsx";
+import SignedInPanel from "./SignedInPanel.jsx";
 
-// Every part the Homework screen holds, in the order DESIGN.md lists them.
+// The parts still to build, in the order DESIGN.md lists them.
 const homeworkHolds = [
   "Assignment title, due date and submission status",
   "Her instructions",
@@ -16,9 +17,6 @@ const homeworkHolds = [
   "Drills checked count, links to drills",
   "Submitted confirmation: email waiting or sent",
   "Finish my drills link",
-  "Signed in panel",
-  "Student or tutor role switch",
-  "Signed-in account note",
   "Past submissions list with count",
   "Submission row opening its corrections",
   "Submission status pill",
@@ -30,7 +28,9 @@ function Homework() {
       title="Homework"
       summary="See her assignment and submit your work against it"
       parts={homeworkHolds}
-    />
+    >
+      <SignedInPanel />
+    </Screen>
   );
 }
 
