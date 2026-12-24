@@ -2,7 +2,7 @@
 // until a later lesson builds the real part.
 
 function Placeholder({ label }) {
-  return <div className="placeholder">{label}</div>;
+  return <div className="placeholder">{label} · Coming soon</div>;
 }
 
 export default Placeholder;
