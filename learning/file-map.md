@@ -7,6 +7,7 @@ Why each file in this project exists. `known` = you can explain it; `parked` = n
 - `learning/plan.md` — known. Your journey's plan, regenerated from Altitude each lesson; edits here don't sync.
 - `learning/file-map.md` — known. This file.
 - `learning/scratch/` — known. Your drill files from every lesson: small practice programs you wrote and ran on the lesson page. Yours to keep.
+- `.gitignore` — known. Tells Git to skip every `__pycache__/` folder in the project: the compiled copies Python makes to start faster, and rebuilds whenever it needs to. It only works on files Git isn't tracking yet.
 
 ## web/ — the React app (made by Vite's project creator)
 
@@ -16,8 +17,9 @@ Why each file in this project exists. `known` = you can explain it; `parked` = n
 - `web/src/App.jsx` — known. The `App` component React draws first: the `NavBar` above the current page. It keeps the current address in state (`path`), `goTo` changes the address bar and that state without a reload, `pageFor` picks the one page that matches, and a `popstate` listener keeps the page in step with the browser's Back and Forward buttons. The `useEffect` frame around that listener is parked: taught in "Show the real lesson title and time" (section 2).
 - `web/src/NavBar.jsx` — known. The navigation bar on every screen: one link per page, each switching pages without a reload, and `aria-current="page"` on the link for the page you're on.
 - `web/src/NotFound.jsx` — known. The friendly page for an address Tabi Room doesn't have, with a button back to the Lesson room.
-- `web/src/LessonRoom.jsx` — known. The Lesson room screen, the main page of Tabi Room: its parts list from `DESIGN.md`, drawn with `Screen`, with the Log a mistake button passed in as `children`.
-- `web/src/Placeholder.jsx` — known. One labelled box standing in for one part of a screen, until a later lesson builds the real part. Gets its text through the `label` prop.
+- `web/src/LessonRoom.jsx` — known. The Lesson room screen, the main page of Tabi Room: its parts list from `DESIGN.md`, drawn with `Screen`, with the Log a mistake button passed in as `children`. Its Load latest lesson button is temporary: `handleLoadLesson` calls `getLatestLesson` and prints the result, until the page loads the lesson by itself in "Show the real lesson title and time" (section 2).
+- `web/src/lessons.js` — known. Every request to our own server about lessons. `getLatestLesson` asks for the latest lesson, prints the status code, and gives back the lesson, or `null` if the status isn't a success. It sends no sign-in token yet, and the browser won't let the page read the answer until the server allows port 3000 (next lesson).
+- `web/src/Placeholder.jsx` — known. One labelled box standing in for one part of a screen, until a later lesson builds the real part. Gets its name through the `label` prop and adds "· Coming soon" after it, a change you briefed, reviewed and committed.
 - `web/src/Screen.jsx` — known. The frame every page shares: `main` with the page title (`h1`) and summary, anything passed between its tags (`children`), and an "On this screen" `section` with one `Placeholder` per item in its `parts` prop.
 - `web/src/Homework.jsx`, `Corrections.jsx`, `Drills.jsx`, `NextAgenda.jsx` — known. One file per page: each keeps its list of parts from `DESIGN.md` in an array and hands it to `Screen` with its title and summary. Homework also shows the real `SignedInPanel`.
 - `web/src/auth.js` — known. The sign-in functions you wrote: `signIn` (gives back `null` or an error message), `roleOf` (reads the role from `app_metadata`), and `signOut`.
@@ -28,7 +30,7 @@ Why each file in this project exists. `known` = you can explain it; `parked` = n
 - `web/public/` — known. Files served as-is (the tab icon).
 - `web/eslint.config.js` — parked. Settings for ESLint, a tool that checks code for mistakes; comes up when we start using it.
 - `web/README.md` — parked. Vite's generic readme; ours later.
-- `web/.gitignore` — parked. Files Git should ignore; due in "Save your working app in Git" (section 2).
+- `web/.gitignore` — known. What Git skips in `web/`: `node_modules`, build output, logs, and `*.local` files like `.env.local`.
 - `web/src/index.css` — known. The whole app's look from `DESIGN.md`: its colours as custom properties (`--ink`, `--line-soft`…), the page's background and font, the nav bar and its links (the current one picked by `aria-current="page"`), room around each page, and the dashed `.placeholder` boxes.
 - `web/node_modules/` — known. Machine-made by `npm install`: the code of every package the app uses, plus their own dependencies. Never edit; delete it and `npm install` rebuilds it.
 - `web/package-lock.json` — known. The exact version of every installed package, so a second install on another computer matches. Machine-written; never edit by hand.
@@ -36,7 +38,7 @@ Why each file in this project exists. `known` = you can explain it; `parked` = n
 ## server/ — the FastAPI server (made by `uv init`)
 
 - `server/pyproject.toml` — known. The server's description card, Python's `package.json`: its name, the Python it needs (`>=3.13`), and its `dependencies` list, which `uv add` fills in (`fastapi[standard]`: FastAPI plus Uvicorn and the `fastapi dev` command; `supabase`: the client library that talks to Supabase; `python-dotenv`: loads `.env`). The `[project.scripts]` and `[build-system]` blocks at the bottom are parked: uv's packaging setup, which our server doesn't use (we start it with `uv run fastapi dev src/server/main.py`); due if we ever package the server.
-- `server/.python-version` — known. Pins the project to Python 3.13, which uv supplies itself, separate from your Mac's own `python3` (3.14).
+- `server/.python-version` — known. Pins the project to Python 3.13, which uv supplies itself, separate from whatever `python3` the computer itself has.
 - `server/uv.lock` — known. The exact version of every installed package, FastAPI's own dependencies included, so another computer gets the identical set. Machine-written; never edit by hand.
 - `server/.venv/` — known. Machine-made by `uv add`: the server's private Python and its installed packages, the `node_modules/` of the Python side. Never edit; delete it and `uv sync` rebuilds it from `pyproject.toml` and `uv.lock`. Its own `.gitignore` keeps it out of Git.
 - `server/src/server/main.py` — known. The FastAPI server you wrote: the `app` object, and a `GET /lessons/latest` endpoint that asks Supabase for the most recently started lesson, then for the notes and mistakes with that lesson's id, and returns them together as JSON. `Depends(current_user)` makes it answer only signed-in people. Started with `uv run fastapi dev src/server/main.py` from `server/`, on port 8000.
@@ -45,7 +47,7 @@ Why each file in this project exists. `known` = you can explain it; `parked` = n
 - `server/src/server/check_sign_in.py` — known. Signs in for real and asks the running server for the latest lesson with the token in the header, to prove the lock opens.
 - `server/src/server/database.py` — known. The module you wrote with one job: load `.env`, create the Supabase client once when it's first imported, and share it as `db`.
 - `server/.env` — known. Your Supabase address and secret key, kept out of the code. Only on this computer; never commit it or paste it anywhere.
-- `server/.gitignore` — parked. Tells Git to skip `.env` so the key never enters the project's history; how Git ignores files is due in "Save your working app in Git" (section 2).
+- `server/.gitignore` — known. Tells Git to skip `.env` so the key never enters the project's history.
 - `server/src/server/__init__.py` — parked. uv's two-line placeholder that prints a greeting; it marks `server/src/server/` as a Python package, and its `main()` is what `[project.scripts]` points at. Unused by our server; due if we package it.
 - `server/README.md` — known. Your decision note: why Tabi Room needs a server.
 - `server/db/schema.sql` — known. The SQL you wrote that makes Tabi Room's three tables in Supabase: `lessons`, plus `notes` and `mistakes`, whose `lesson_id` foreign keys link each row to its lesson. Run each `CREATE TABLE` once, in Supabase's SQL Editor.

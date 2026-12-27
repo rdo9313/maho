@@ -55,9 +55,9 @@ Your FastAPI server answers with a real past lesson stored in Supabase, you can 
 
 Your work is saved in Git, and the Lesson room shows the real lesson header, her notes and her logged mistakes from Supabase, with loading and error states, visible only to her and you.
 
-- [ ] Save your working app in Git ← you are here
+- [x] Save your working app in Git
   Your project has its first commits, and before committing an agent-made change you read its diff and stage only the files you meant to change.
-- [ ] Fetch the latest lesson and hit the browser's wall
+- [ ] Fetch the latest lesson and hit the browser's wall ← you are here
   Your React app requests the latest lesson from FastAPI, devtools shows the request blocked by the browser, and you can explain why a page on one port cannot freely read another.
 - [ ] Show the real lesson title and time
   After allowing your React app's address on the server, the Lesson title and time in the Lesson room show the real seeded lesson, loaded when the page opens.

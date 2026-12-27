@@ -2,6 +2,7 @@
 // writes the summary and logs mistakes while you talk.
 
 import Screen from "./Screen.jsx";
+import { getLatestLesson } from "./lessons.js";
 
 // Every part the Lesson room holds, in the order DESIGN.md lists them.
 const lessonRoomHolds = [
@@ -27,6 +28,11 @@ function LessonRoom() {
     console.log("Mistake logged");
   }
 
+  function handleLoadLesson() {
+    getLatestLesson()
+    .then((resp) => console.log(resp));
+  }
+
   return (
     <Screen
       title="Lesson Room"
@@ -35,6 +41,7 @@ function LessonRoom() {
       parts={lessonRoomHolds}
     >
       <button onClick={handleLogMistake}>Log a mistake</button>
+      <button onClick={handleLoadLesson}>Load latest lesson</button>
     </Screen>
   );
 }
