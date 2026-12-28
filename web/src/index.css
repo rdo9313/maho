@@ -165,3 +165,54 @@ main {
   color: var(--ink-2);
   overflow-wrap: anywhere;
 }
+
+/* The Lesson room's panels: wider than the sign-in one, for reading. */
+.lesson-panel {
+  max-width: 640px;
+}
+
+/* A plain list with a thin line between rows. */
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rows li {
+  padding: 12px 0;
+  border-top: 1px solid var(--hair);
+}
+
+.rows li:first-child {
+  border-top: 0;
+}
+
+/* One mistake: what you said, her correction, and why. */
+.said {
+  color: var(--mark);
+  background: var(--mark-soft);
+  border-radius: 6px;
+  padding: 4px 8px;
+  margin-right: 8px;
+}
+
+.correction {
+  color: var(--fix);
+  background: var(--fix-soft);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-weight: 600;
+}
+
+/* The tutor's own words are set in serif. */
+.her-words {
+  font-family: "Source Serif 4", serif;
+  margin: 8px 0 0;
+}
+
+/* The small headings inside her notes: Summary, To prepare. */
+.lesson-panel h3 {
+  margin: 16px 0 0;
+  font-size: 14px;
+  color: var(--ink-2);
+}

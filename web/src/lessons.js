@@ -10,11 +10,18 @@ export async function getLatestLesson() {
   if (!session) {
     throw new Error("Please sign in");
   }
-  const response = await fetch("http://localhost:8000/lessons/latest", {
-    headers: {
-      Authorization: `Bearer ${session.access_token}`,
-    },
-  });
+
+  let response;
+  try {
+    response = await fetch("http://localhost:8000/lessons/latest", {
+      headers: {
+        Authorization: `Bearer ${session.access_token}`,
+      },
+    });
+  } catch (err) {
+    throw new Error("Unable to connect. Please try again.", { cause: err });
+  }
+
   if (!response.ok) throw new Error(`Request failed: ${response.status}`);
   return response.json();
 }

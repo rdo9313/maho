@@ -61,9 +61,9 @@ Your work is saved in Git, and the Lesson room shows the real lesson header, her
   Your React app requests the latest lesson from FastAPI, devtools shows the request blocked by the browser, and you can explain why a page on one port cannot freely read another.
 - [x] Show the real lesson title and time
   After allowing your React app's address on the server, the Lesson title and time in the Lesson room show the real seeded lesson, loaded when the page opens.
-- [ ] Show her notes and mistakes with loading and error states ← you are here
+- [x] Show her notes and mistakes with loading and error states
   Her notes summary and to prepare, the Mistakes logged panel with count, and each Mistake row (said, correction, why) show real data; stopping the server shows a clear error message instead of a blank panel.
-- [ ] Let only her and her student see a lesson
+- [ ] Let only her and her student see a lesson ← you are here
   Signed in as a second test student you see no lessons, and as yourself or the tutor you see this one, enforced by Supabase row-level policies rather than by hiding it in React.
 
 ## 03 · She writes notes and logs mistakes live

@@ -5,16 +5,16 @@ import { useState, useEffect } from "react";
 import Screen from "./Screen.jsx";
 import LessonHeader from "./LessonHeader.jsx";
 import { getLatestLesson } from "./lessons.js";
+import NotesPanel from "./NotesPanel.jsx";
+import MistakesPanel from "./MistakesPanel.jsx";
 
-// Every part the Lesson room holds, in the order DESIGN.md lists them.
+// The parts still to build, in the order DESIGN.md lists them.
 const lessonRoomHolds = [
   "Lesson route line with past stations",
   "Next station on the route (dashed stop)",
   "She is writing live indicator",
-  "Her notes summary and to prepare",
   "Add to her notes with Save note and Note saved state",
-  "Mistakes logged panel with count",
-  "Mistake row: said, correction, why, time, repeat count",
+  "Mistake row: time and repeat count",
   "Log a mistake button with Logged state",
   "Homework she set panel",
   "Attached worksheet file",
@@ -45,8 +45,17 @@ function LessonRoom() {
       logs mistakes while you talk"
       parts={lessonRoomHolds}
     >
+      {lesson === null && problem === null && <p>Loading your lesson...</p>}
       {problem && <p role="alert">{problem}</p>}
-      {lesson && <LessonHeader title={lesson.title} startedAt={lesson.started_at} />}
+      {lesson && (
+        <LessonHeader title={lesson.title} startedAt={lesson.started_at} />
+      )}
+      {lesson && (
+        <>
+          <NotesPanel notes={lesson.notes} />
+          <MistakesPanel mistakes={lesson.mistakes} />
+        </>
+      )}
       <button onClick={handleLogMistake}>Log a mistake</button>
     </Screen>
   );

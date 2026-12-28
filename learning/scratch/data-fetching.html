@@ -1,0 +1,46 @@
+<div id="root"></div>
+<script src="react-for-drills.js"></script>
+<script>
+  const { useState, useEffect } = React;
+
+  function askPlatform() {
+    return new Promise((resolve, reject) => {
+      setTimeout(() => {
+        reject(new Error("Platform information unavailable"));
+      }, 50);
+    });
+  }
+
+  function PlatformSign() {
+    console.log("drawing");
+
+    const [platform, setPlatform] = useState(null);
+    const [error, setError] = useState(null);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+      askPlatform()
+        .then((number) => {
+          setPlatform(number);
+          setLoading(false);
+        })
+        .catch((err) => {
+          setError(err.message);
+          setLoading(false);
+        });
+    }, []);
+
+    if (loading) {
+      return React.createElement("p", null, "Checking platform...");
+    }
+
+    if (error) {
+      return React.createElement("p", null, error);
+    }
+
+    return React.createElement("p", null, `Platform: ${platform}`);
+  }
+
+  const root = createRoot(document.getElementById("root"));
+  root.render(React.createElement(PlatformSign));
+</script>
