@@ -1,9 +1,16 @@
 """Tabi Room's server: answers requests from the React app with lesson data."""
 from fastapi import Depends, FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from server.auth import current_user
 from server.database import db
 
 app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],
+    allow_headers=["Authorization"]
+)
 
 @app.get("/lessons/latest")
 def get_lesson(user = Depends(current_user)):

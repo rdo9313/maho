@@ -64,6 +64,21 @@ main {
   margin: 8px 0;
 }
 
+/* The Lesson room's heading: the lesson's title, with its time below. */
+.lesson-header {
+  margin: 24px 0;
+}
+
+.lesson-header h2 {
+  margin: 0 0 4px;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.lesson-header time {
+  color: var(--ink-2);
+}
+
 /* A white panel holding one finished part of a page. */
 .panel {
   background: var(--surface);

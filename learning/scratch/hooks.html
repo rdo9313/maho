@@ -1,0 +1,23 @@
+<html>
+  <body>
+    <div id="root"></div>
+    <script src="react-for-drills.js"></script>
+    <script>
+      function PlatformSign() {
+        const [number, setNumber] = React.useState(null);
+
+  return React.createElement(
+    "button",
+    {
+      onClick: () => setNumber(4),
+    },
+    number ? `Platform ${number}` : "Not announced" 
+  );
+      }
+
+      createRoot(document.querySelector("#root")).render(
+        React.createElement(PlatformSign)
+      );
+    </script>
+  </body>
+</html>

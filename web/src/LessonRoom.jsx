@@ -1,14 +1,15 @@
 // The Lesson room, the main page of Tabi Room: the live lesson, where she
 // writes the summary and logs mistakes while you talk.
 
+import { useState, useEffect } from "react";
 import Screen from "./Screen.jsx";
+import LessonHeader from "./LessonHeader.jsx";
 import { getLatestLesson } from "./lessons.js";
 
 // Every part the Lesson room holds, in the order DESIGN.md lists them.
 const lessonRoomHolds = [
   "Lesson route line with past stations",
   "Next station on the route (dashed stop)",
-  "Lesson title and time",
   "She is writing live indicator",
   "Her notes summary and to prepare",
   "Add to her notes with Save note and Note saved state",
@@ -24,13 +25,17 @@ const lessonRoomHolds = [
 ];
 
 function LessonRoom() {
+  const [lesson, setLesson] = useState(null);
+  const [problem, setProblem] = useState(null);
+
+  useEffect(() => {
+    getLatestLesson()
+      .then((loaded) => setLesson(loaded))
+      .catch((error) => setProblem(error.message));
+  }, []);
+
   function handleLogMistake() {
     console.log("Mistake logged");
-  }
-
-  function handleLoadLesson() {
-    getLatestLesson()
-    .then((resp) => console.log(resp));
   }
 
   return (
@@ -40,8 +45,9 @@ function LessonRoom() {
       logs mistakes while you talk"
       parts={lessonRoomHolds}
     >
+      {problem && <p role="alert">{problem}</p>}
+      {lesson && <LessonHeader title={lesson.title} startedAt={lesson.started_at} />}
       <button onClick={handleLogMistake}>Log a mistake</button>
-      <button onClick={handleLoadLesson}>Load latest lesson</button>
     </Screen>
   );
 }

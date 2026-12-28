@@ -1,0 +1,30 @@
+<html>
+  <body>
+    <div id="root"></div>
+    <script src="react-for-drills.js"></script>
+    <script>
+     function DepartureBoard() {
+  const [train, setTrain] = React.useState(null);
+
+  React.useEffect(() => {
+    console.log("asking");
+
+    setTimeout(() => {
+      setTrain("09:30");
+    }, 1000);
+  }, []);
+
+  return React.createElement(
+  "p",
+  null,
+  train === null ? "Checking..." : `Next train: ${train}`
+);
+}
+
+      createRoot(document.querySelector("#root")).render(
+        React.createElement(DepartureBoard)
+      );
+    </script>
+  </body>
+</html>
+
